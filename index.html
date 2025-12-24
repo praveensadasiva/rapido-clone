@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapido</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        nav {
+            margin-left: 10%;
+            margin-right: 10%;
+        }
+
+        .navbar {
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            /* box-shadow: 0px 1px 8px rgba(0, 0, 0, 1); */
+        }
+
+        .navbar a {
+            text-decoration: none;
+            padding: 15px;
+            color: black;
+            font-size: 1.2rem;
+            font-family: sans-serif;
+
+        }
+
+        .navbar img {
+            width: 100%;
+
+        }
+
+        .navbar-links {
+            align-items: end;
+        }
+
+        h1 {
+            font-family: sans-serif;
+            font-size: 42px;
+            margin: 40px 60px 30px;
+        }
+
+        .rapido-services {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px 40px;
+            padding: 40px 60px;
+            margin: 0px 8% 0px 5%;
+        }
+
+        .rapido-services img {
+            width: 140px;
+            height: auto;
+            background-color: #f7f8f9;
+            padding: 10px !important;
+            border-radius: 24px;
+            display: flex;
+            margin: auto;
+        }
+
+        .underline {
+            border-bottom: 2px solid #fcbf00;
+            padding-bottom: 3px;
+        }
+
+        .rapido-services {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px 40px;
+            padding: 20px 60px;
+        }
+
+        .service-card {
+            text-align: center;
+
+        }
+
+        .service-card img {
+            width: 140px;
+            background-color: #f7f8f9;
+            padding: 30px;
+            border-radius: 24px;
+        }
+
+        .service-card p {
+            margin-top: 16px;
+            font-family: sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .safety-block {
+            display: flex;
+            align-items: center;
+            padding: 55px 100px;
+            gap: 60px;
+            background-color: #fff;
+            margin: 0px 5% 0px 5%;
+            /* box-shadow: 0px 1px 8px rgba(0, 0, 0, 1); */
+        }
+
+        .safety-content {
+            width: 45%;
+            font-family: sans-serif;
+            margin-right: 10%;
+        }
+
+        .safety-content h1 {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-family: sans-serif;
+            margin-left: 5%;
+        }
+
+        .safety-content p {
+            font-size: 32px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 30px;
+            margin-left: 6%;
+        }
+
+        .safety-content a {
+            font-size: 24px;
+            color: #0b5ed7;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 6%;
+        }
+
+        .safety-image {
+            width: 55%;
+        }
+
+        .safety-image img {
+            width: 100%;
+        }
+
+        .download-bar {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 10px 90px;
+            font-family: sans-serif;
+        }
+
+        .download-bar h1 {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-family: sans-serif;
+        }
+
+        .download-apps {
+            display: flex;
+            justify-content: center;
+            gap: 140px;
+            margin-top: 45px;
+        }
+
+        .app-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .app-card img {
+            width: 115px;
+            height: 115px;
+            border-radius: 22px;
+            margin-bottom: 18px;
+        }
+
+        .app-card p {
+            font-size: 22px;
+            line-height: 1.35;
+        }
+
+        .social-media {
+            display: flex;
+            justify-content: center;
+        }
+
+        .social-media img {
+            width: 120px;
+            margin: 10px 20px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: url("https://maps.gstatic.com/tactile/basepage/pegman_sherlock.png");
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* White overlay */
+        .overlay {
+
+            min-height: 100vh;
+            background: rgba(255, 255, 255, 0.92);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Heading */
+        .overlay h1 {
+            font-size: 50px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* Form container */
+        .form-box {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* Input box */
+        .input-box {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 25px 18px;
+            margin-bottom: 18px;
+        }
+
+        .input-box i {
+            font-size: 18px;
+            color: #111;
+            margin-right: 14px;
+        }
+
+        .input-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 18px;
+            color: #333;
+        }
+
+        /* Button */
+        .book-btn {
+            width: 100%;
+            background: #ffd11a;
+            border: none;
+            padding: 18px;
+            font-size: 33px;
+            font-weight: 700;
+            color: #000;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: 0.3s;
+            margin-bottom: 120px;
+        }
+
+        .book-btn:hover {
+            background: #f5c400;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .overlay h1 {
+                font-size: 30px;
+            }
+
+            .form-box {
+                padding: 0 15px;
+            }
+        }
+
+        /* Quick Rides Section */
+        .quick-rides {
+            padding: 80px 6%;
+            background: #fafafa;
+        }
+
+        .qr-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            margin-left: 100px;
+        }
+
+
+        .qr-text h2 {
+            font-size: 50px;
+            font-weight: 700;
+            color: #1f2937;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+
+        .qr-text p {
+            font-size: 30px;
+            color: #374151;
+            margin-bottom: 30px;
+        }
+
+        /* Button */
+        .qr-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #111827;
+            color: #fff;
+            padding: 14px 26px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 30px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .qr-btn:hover {
+            background: #000;
+        }
+
+        /* Right Image */
+        .qr-image img {
+            width: 500px;
+
+            border-radius: 24px;
+            object-fit: cover;
+            margin-right: 150px;
+        }
+        .quick-rides-1{
+    padding:80px 6%;
+    background:#fafafa;
+}
+
+/* MAIN LAYOUT */
+.qr-container-1{
+    display:flex;
+    align-items:center;
+    gap:80px;
+    margin-left: 90px;
+}
+
+/* LEFT IMAGE */
+.qr-image-1 img{
+    width:480px;
+    border-radius:24px;
+    object-fit:cover;
+}
+
+/* RIGHT CONTENT */
+.qr-text-1 h2{
+    font-size:55px;
+    font-weight:700;
+    color:#111827;
+    margin-bottom:10px;
+}
+.qr-text-1 p{
+    font-size:35px;
+    color:#374151;
+    max-width:480px;
+    margin-bottom:30px;
+  
+}
+
+/* BUTTON */
+.qr-btn-1{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:#111827;
+    color:#fff;
+    padding:14px 28px;
+    border-radius:30px;
+    text-decoration:none;
+    font-size:25px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.qr-btn-1:hover{
+    background:#000;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .qr-container-1{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .qr-image-1 img{
+        width:100%;
+        max-width:360px;
+    }
+
+    .underline{
+        margin:20px auto;
+    }
+
+    .qr-text-1 h2{
+        font-size:34px;
+    }
+}
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .qr-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .qr-text h2 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div>
+            <a href="">
+                <img src="./images/NewLogo.svg" alt="">
+            </a>
+        </div>
+        <div class="navbar-links">
+            <a href="">About Us</a>
+            <a href="">Rapido Ads</a>
+            <a href="">Safety</a>
+            <a href="">Blog</a>
+            <a href="">Contact Us</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="overlay">
+            <h1>Bharat Moves On Rapido!</h1>
+
+            <div class="form-box">
+                <div class="input-box">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" placeholder="Enter Pickup Location">
+                </div>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-circle-dot"></i>
+                    <input type="text" placeholder="Enter Drop Location">
+                </div>
+
+                <button class="book-btn">Book Ride</button>
+            </div>
+        </div>
+    </section>
+
+    <h1 style="margin-left: 13%;"><span class="underline">Our</span> Services</h1>
+
+    <div class="rapido-services">
+
+        <div class="service-card">
+            <img
+                src="https://rapido-app-assets-staging.storage.googleapis.com/c9bf4e04eeb9f9e5a52c55a143d095c5_1738146120477.webp">
+            <p>Bike</p>
+        </div>
+
+        <div class="service-card">
+            <img
+                src="https://rapido-app-assets-staging.storage.googleapis.com/baa331808b70d22c33bdcb6e96c3a104_1738146204279.webp">
+            <p>Auto</p>
+        </div>
+
+        <div class="service-card">
+            <img
+                src="https://rapido-app-assets-staging.storage.googleapis.com/1075eff8297f3213f71cf66b5852ced5_1738146244087.webp">
+            <p>Auto Share</p>
+        </div>
+
+        <div class="service-card">
+            <img
+                src="https://rapido-app-assets-staging.storage.googleapis.com/5e0eec287db4aae2e64b17b9fa04cbe0_1738146281373.webp">
+            <p>Parcel</p>
+        </div>
+
+        <div class="service-card">
+            <img
+                src="https://rapido-app-assets-staging.storage.googleapis.com/dd03f189ce375502079087fa3688f981_1738146314270.webp">
+            <p>Cab Economy</p>
+        </div>
+
+        <div class="service-card">
+            <img
+                src="https://rapido-app-assets-staging.storage.googleapis.com/ed7c8d4653fee97d2cd5c76f00871d72_1738146343883.webp">
+            <p>Cab Premium</p>
+        </div>
+
+    </div>
+
+
+    <section class="quick-rides">
+        <div class="qr-container">
+
+            <!-- Left Content -->
+            <div class="qr-text">
+                <h2>
+                    Get Quick Rides,<br>
+                    <span class="underline">Lo</span>w Fares
+                </h2>
+                
+
+                <p>
+                    In Rapido we ensure our customers get rides quickly
+                    at the most affordable prices.
+                </p>
+
+                <a href="#" class="qr-btn">
+                    Book a ride <span>→</span>
+                </a>
+            </div>
+
+            <!-- Right Single Image -->
+            <div class="qr-image">
+                <img src="https://rapido-app-assets-staging.storage.googleapis.com/7bfb291ed6fd8fef3949b695f66f0441_1738146457741.webp"
+                    alt="Rapido Services">
+            </div>
+
+        </div>
+    </section>
+
+    <section class="quick-rides-1">
+    <div class="qr-container-1">
+
+        <!-- LEFT SINGLE IMAGE -->
+        <div class="qr-image-1">
+            <img src="https://rapido-app-assets-staging.storage.googleapis.com/c1ec7791629614c8c040a2a8c68bbc79_1738146545252.webp">
+        </div>
+
+        <!-- RIGHT TEXT -->
+        <div class="qr-text-1">
+            <h2>
+                Flexible Hours &<br>
+                <span class="underline">Hig</span>h Earnings
+            </h2>
+            
+
+            <p>
+                Join as a Rapido captain and earn on your own terms.
+                Drive whenever you want.
+            </p>
+
+            <a href="#" class="qr-btn">
+                Start Earning →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+    <div class="safety-block">
+        <div class="safety-content">
+            <h1>
+                <span class="underline">Saf</span>ety for all
+            </h1>
+            <p>
+                At Rapido, your safety is our priority. We’re dedicated to making every ride safe and comfortable.
+            </p>
+            <a href="#">Know More ›</a>
+        </div>
+
+        <div class="safety-image">
+            <img src="https://rapido-app-assets-staging.storage.googleapis.com/fc70552b297693e48cef580e9f9c50c3_1738574004491.webp"
+                alt="Safety">
+        </div>
+    </div>
+
+    <div class="download-bar">
+        <h1>Down<span class="underline">loa</span>d Now</h1>
+        <div class="download-apps">
+            <div class="app-card">
+                <img src="https://rapido-app-assets.storage.googleapis.com/5c6ff9a6070679cf24dbf94c5b78fbbc_1743499170110.svg"
+                    alt="">
+                <p>Rapido: Bike-Taxi,<br>Auto & Cabs</p>
+            </div>
+
+            <div class="app-card">
+                <img src="https://rapido-app-assets-staging.storage.googleapis.com/d261bc5886ba0e8d96fe1257004bbfb7_1738146890759.webp"
+                    alt="">
+                <p>Rapido Captain:<br>Drive & Earn</p>
+            </div>
+        </div>
+    </div>
+    <div>
+        <hr style="margin-top: 40px;">
+        <div class="social-media">
+            <img src="https://rapido-app-assets.storage.googleapis.com/accad5713b1c3eea6c5fe812ae1b411c_1737391637497.svg"
+                alt="">
+            <img src="https://rapido-app-assets.storage.googleapis.com/0a78fb804f5a18beb78abbf9380ee332_1737391634474.svg"
+                alt="">
+            <img src="https://rapido-app-assets.storage.googleapis.com/d132b2d8ca47e2802f3fbcfc554d77db_1737391638642.svg"
+                alt="">
+        </div>
+        <hr style="margin-bottom: 40px;">
+    </div>
+</body>
+
+</html>
